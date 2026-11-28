@@ -33,15 +33,16 @@ The model only **classifies**. It has no tools and the code performs no real act
 ## Project layout
 ```
 app/
-  app/
-    static/index.html   tiny demo page, served at /
   errors.py      error classes (one per kind of failure)
   schemas.py     Triage model (strict), request/response models, output validation
   providers.py   LLMProvider interface, OllamaProvider, FakeProvider, DemoProvider
   service.py     input limits and the injection flag
   main.py        FastAPI routes, status-code mapping, safe logging
+  static/        tiny demo page (index.html), served at /
 tests/           63 tests (62 pass, 1 expected failure), none of which need Ollama
+docs/images/     demo screenshots
 SECURITY_PROPERTIES.md   the testable security properties and known gaps
+LICENSE
 ```
 
 ## Run it
@@ -61,8 +62,8 @@ $env:TRIAGE_PROVIDER = "ollama"; uvicorn app.main:app   # PowerShell
 Provider modes: `demo`, `ollama`, plus `wrong_model`, `down`, `timeout`
 (which produce 502, 503, 504 on purpose, for experiments).
 
-Interactive docs: http://127.0.0.1:8000/docs
-Demo page: http://127.0.0.1:8000/
+- Interactive docs: http://127.0.0.1:8000/docs
+- Demo page: http://127.0.0.1:8000/
 
 ## Run the tests
 ```bash
