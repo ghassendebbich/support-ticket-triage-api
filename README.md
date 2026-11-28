@@ -34,8 +34,7 @@ The model only **classifies**. It has no tools and the code performs no real act
 ```
 app/
   app/
-    static/
-      index.html   tiny demo page, served at /
+    static/index.html   tiny demo page, served at /
   errors.py      error classes (one per kind of failure)
   schemas.py     Triage model (strict), request/response models, output validation
   providers.py   LLMProvider interface, OllamaProvider, FakeProvider, DemoProvider
@@ -63,7 +62,7 @@ Provider modes: `demo`, `ollama`, plus `wrong_model`, `down`, `timeout`
 (which produce 502, 503, 504 on purpose, for experiments).
 
 Interactive docs: http://127.0.0.1:8000/docs
-Open http://127.0.0.1:8000/ for the demo page.
+Demo page: http://127.0.0.1:8000/
 
 ## Run the tests
 ```bash
@@ -86,3 +85,5 @@ See `SECURITY_PROPERTIES.md`. In short: the model can still mislabel a ticket,
 the injection check is a keyword list that paraphrases bypass, and the API has
 no authentication or rate limiting.
 The tests prove how the code reacts to the replies they simulate, not how a real model server behaves.
+## License
+MIT. See `LICENSE`.
